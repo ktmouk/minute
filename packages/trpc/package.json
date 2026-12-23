@@ -7,15 +7,15 @@
   "exports": "./src/index.ts",
   "scripts": {
     "type-check": "tsc --noEmit",
-    "test:unit": "dotenv -e .env.test -- vitest run",
-    "test:unit:coverage": "dotenv -e .env.test -- vitest run --coverage",
+    "test:unit": "dotenv run -f .env.test -- vitest run",
+    "test:unit:coverage": "dotenv run -f .env.test -- vitest run --coverage",
     "clean": "rm -rf node_modules .turbo"
   },
   "devDependencies": {
     "@minute/tsconfig": "workspace:*",
     "@vitest/coverage-v8": "^5.0.0",
     "date-fns": "^4.0.0",
-    "dotenv-cli": "^11.0.0",
+    "dotenv": "^18.0.0",
     "lint-staged": "^17.3.0",
     "typescript": "7.1.2",
     "vitest": "^5.0.0"

@@ -12,9 +12,9 @@
     "start": "next start -p 4000",
     "type-check": "SKIP_ENV_VALIDATION=true next typegen && tsc --noEmit",
     "test:e2e": "playwright install chromium && playwright test",
-    "test:e2e:dev": "dotenv -e .env.e2e -- next dev -p 4001",
-    "test:unit": "dotenv -e .env.test -- vitest run",
-    "test:unit:coverage": "dotenv -e .env.test -- vitest run --coverage",
+    "test:e2e:dev": "dotenv run -f .env.e2e -- next dev -p 4001",
+    "test:unit": "dotenv run -f .env.test -- vitest run",
+    "test:unit:coverage": "dotenv run -f .env.test -- vitest run --coverage",
     "clean": "rm -rf node_modules .turbo .next"
   },
   "dependencies": {
@@ -78,7 +78,6 @@
     "@vitest/coverage-v8": "^5.0.0",
     "autoprefixer": "10.7.1",
     "dotenv": "^18.0.0",
-    "dotenv-cli": "^11.0.0",
     "jest-axe": "^11.0.0",
     "jsdom": "^31.0.0",
     "lint-staged": "^17.3.0",
