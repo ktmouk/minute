@@ -1,10 +1,13 @@
-import type { NextFetchEvent } from "next/server";
+import { NextFetchEvent } from "next/dist/server/web/spec-extension/fetch-event";
 import { NextRequest } from "next/server";
 import type { NextRequestWithAuth } from "next-auth/middleware";
 import { describe, expect, it, vi } from "vitest";
 import middleware from "./middleware";
 
 vi.mock("server-only");
+
+const createEvent = (request: NextRequest) =>
+  new NextFetchEvent({ request, page: "/", context: undefined });
 
 const cspRegxp = new RegExp(
   [
@@ -41,7 +44,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -62,7 +65,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -81,7 +84,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -99,7 +102,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -118,7 +121,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -136,7 +139,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -155,7 +158,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -175,7 +178,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -195,7 +198,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -215,7 +218,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -235,7 +238,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -255,7 +258,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -274,7 +277,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -292,7 +295,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(400);
@@ -310,7 +313,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -326,7 +329,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -344,7 +347,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -360,7 +363,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -378,7 +381,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -386,17 +389,19 @@ describe("middleware", () => {
       });
 
       it("generates a different nonce on each request", async () => {
+        const req1 = new NextRequest("http://localhost:3000/en/auth/sign-in", {
+          headers: { "x-real-ip": "127.0.0.1" },
+        });
         const res1 = await middleware(
-          new NextRequest("http://localhost:3000/en/auth/sign-in", {
-            headers: { "x-real-ip": "127.0.0.1" },
-          }) as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          req1 as NextRequestWithAuth,
+          createEvent(req1),
         );
+        const req2 = new NextRequest("http://localhost:3000/en/auth/sign-in", {
+          headers: { "x-real-ip": "127.0.0.1" },
+        });
         const res2 = await middleware(
-          new NextRequest("http://localhost:3000/en/auth/sign-in", {
-            headers: { "x-real-ip": "127.0.0.1" },
-          }) as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          req2 as NextRequestWithAuth,
+          createEvent(req2),
         );
         const csp1 = res1?.headers.get("Content-Security-Policy");
         const csp2 = res2?.headers.get("Content-Security-Policy");
@@ -413,7 +418,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
@@ -431,7 +436,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(307);
@@ -451,7 +456,7 @@ describe("middleware", () => {
         req.cookies.set("next-auth.session-token", "token");
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(true);
         expect(res?.status).toBe(200);
@@ -468,7 +473,7 @@ describe("middleware", () => {
         });
         const res = await middleware(
           req as NextRequestWithAuth,
-          {} as NextFetchEvent,
+          createEvent(req),
         );
         expect(res?.ok).toBe(false);
         expect(res?.status).toBe(404);
