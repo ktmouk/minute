@@ -36,7 +36,7 @@
     "@trpc/client": "^11.18.0",
     "@trpc/react-query": "^11.18.0",
     "@trpc/server": "^11.18.0",
-    "@vercel/functions": "^3.7.7",
+    "@vercel/functions": "3.7.7",
     "camelcase-keys": "^10.0.0",
     "chroma-js": "^3.0.0",
     "date-fns": "^4.0.0",
