@@ -12,6 +12,7 @@ type Props = {
   children: ReactNode;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-deprecated
 export const trpc = createTRPCReact<AppRouter>();
 
 export function TrpcProvider({ children }: Props) {
