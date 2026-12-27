@@ -1,11 +1,15 @@
 import { differenceInDays, formatISO, isSameYear, startOfDay } from "date-fns";
 import { useFormatter, useLocale } from "next-intl";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { PiTimer } from "react-icons/pi";
 import { Duration } from "../_components/Duration";
+import { TimeEntryModal } from "../_components/TimeEntryModal";
 import { TreePath } from "../_components/TreePath";
 
 type Props = {
+  id: string;
+  folderId: string;
+  description: string;
   depth: number;
   color: string;
   startedAt: Date;
@@ -18,6 +22,9 @@ const capitalize = (text: string) => {
 };
 
 export const TimeEntryTreeItem = ({
+  id,
+  folderId,
+  description,
   depth,
   color,
   startedAt,
@@ -26,6 +33,7 @@ export const TimeEntryTreeItem = ({
 }: Props) => {
   const formatDate = useFormatter();
   const locale = useLocale();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const readableDate = useMemo(() => {
     return differenceInDays(now, startedAt) < 4
@@ -43,16 +51,14 @@ export const TimeEntryTreeItem = ({
         );
   }, [formatDate, startedAt, locale, now]);
 
-  const handleClick = () => {
-    /** TODO */
-  };
-
   return (
     <li>
       <button
         type="button"
         className="block cursor-pointer w-full px-4 text-sm hover:bg-gray-200"
-        onClick={handleClick}
+        onClick={() => {
+          setIsModalOpen(true);
+        }}
       >
         <TreePath depth={depth}>
           <span
@@ -69,6 +75,18 @@ export const TimeEntryTreeItem = ({
           </span>
         </TreePath>
       </button>
+      {isModalOpen && (
+        <TimeEntryModal
+          id={id}
+          defaultFolderId={folderId}
+          defaultDescription={description}
+          defaultStartedAt={startedAt}
+          defaultStoppedAt={stoppedAt}
+          onClose={() => {
+            setIsModalOpen(false);
+          }}
+        />
+      )}
     </li>
   );
 };

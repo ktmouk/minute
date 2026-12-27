@@ -237,6 +237,9 @@ export const TaskTreeItem = ({
           {(timeEntries.data ?? []).map((timeEntry) => (
             <TimeEntryTreeItem
               key={timeEntry.id}
+              id={timeEntry.id}
+              folderId={folderId}
+              description={description}
               depth={depth + 1}
               startedAt={timeEntry.startedAt}
               stoppedAt={timeEntry.stoppedAt}
